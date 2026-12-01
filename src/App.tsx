@@ -2,17 +2,22 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { productLoader } from "./loaders/productLoader";
 import ProductsPage from "./pages/ProductsPage";
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <HomePage />,
+    },
+    {
+      path: "/products",
+      element: <ProductsPage />,
+      loader: productLoader,
+    },
+  ],
   {
-    path: "/",
-    element: <HomePage />,
+    basename: "/product-catalog",
   },
-  {
-    path: "/products",
-    element: <ProductsPage />,
-    loader: productLoader,
-  },
-]);
+);
 
 function App() {
   return <RouterProvider router={router} />;
