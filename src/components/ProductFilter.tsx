@@ -1,13 +1,26 @@
-import { useState } from "react";
 import { categories } from "../data/categories";
 import { subcategories } from "../data/subcategories";
 import { brands } from "../data/brands";
 
-function ProductFilter() {
-  const [categoryId, setCategoryId] = useState("");
-  const [subCategoryId, setSubCategoryId] = useState("");
-  const [brandId, setBrandId] = useState("");
+type ProductFilterProps = {
+  categoryId: string;
+  setCategoryId: (value: string) => void;
 
+  subCategoryId: string;
+  setSubCategoryId: (value: string) => void;
+
+  brandId: string;
+  setBrandId: (value: string) => void;
+};
+
+function ProductFilter({
+  categoryId,
+  setCategoryId,
+  subCategoryId,
+  setSubCategoryId,
+  brandId,
+  setBrandId,
+}: ProductFilterProps) {
   const filteredSubCategories = subcategories.filter(
     (subcategory) => subcategory.categoryId === categoryId,
   );
@@ -26,6 +39,7 @@ function ProductFilter() {
         onChange={(event) => {
           setCategoryId(event.target.value);
           setSubCategoryId("");
+          setBrandId("");
         }}
       >
         <option value="">Select Category</option>
