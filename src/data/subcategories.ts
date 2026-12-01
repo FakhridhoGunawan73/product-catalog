@@ -8,17 +8,17 @@ export const subcategories: SubCategory[] = [
   },
   {
     id: "S2",
-    categoryId: "C2",
+    categoryId: "C1",
     name: "Smarthphone",
   },
   {
     id: "S3",
-    categoryId: "C3",
+    categoryId: "C2",
     name: "Men's Tops",
   },
   {
     id: "S4",
-    categoryId: "C3",
+    categoryId: "C2",
     name: "Footwear",
   },
 ];
