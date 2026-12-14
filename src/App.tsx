@@ -12,7 +12,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: "/product-catalog",
+    basename: "/product-catalog/",
   },
 );
 
