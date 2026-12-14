@@ -14,6 +14,13 @@ function ProductsPage() {
   const [subCategoryId, setSubCategoryId] = useState("");
   const [brandId, setBrandId] = useState("");
 
+  // Fungsi untuk mengembalikan semua filter ke kondisi awal.
+  const handleResetFilter = () => {
+    setCategoryId("");
+    setSubCategoryId("");
+    setBrandId("");
+  };
+
   // Mencari nama Category berdasarkan ID yang dipilih.
   const selectedCategory = categories.find(
     (category) => category.id === categoryId,
@@ -57,22 +64,38 @@ function ProductsPage() {
   });
 
   return (
-    <div>
+    <div className="container mx-auto px-4 py-6">
       {/* Menampilkan breadcrumb berdasarkan filter yang dipilih. */}
       <ProductBreadcrumb
         categoryName={selectedCategory?.name ?? ""}
         subCategoryName={selectedSubCategory?.name ?? ""}
         brandName={selectedBrand?.name ?? ""}
       />
-      {/* Mengirimkan nilai state dan fungsi setter dari parent ke child. */}
-      <ProductFilter
-        categoryId={categoryId}
-        setCategoryId={setCategoryId}
-        subCategoryId={subCategoryId}
-        setSubCategoryId={setSubCategoryId}
-        brandId={brandId}
-        setBrandId={setBrandId}
-      />
+
+      {/* Mengatur posisi filter dan tombol reset. */}
+      <div className="flex flex-col gap-4 mt-6">
+        {/* Menampilkan tombol reset di sebelah kanan. */}
+        <div className="flex justify-end">
+          <button
+            type="button"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
+            onClick={handleResetFilter}
+          >
+            Reset Filter
+          </button>
+        </div>
+
+        {/* Mengirimkan nilai state dan fungsi setter ke ProductFilter. */}
+        <ProductFilter
+          categoryId={categoryId}
+          setCategoryId={setCategoryId}
+          subCategoryId={subCategoryId}
+          setSubCategoryId={setSubCategoryId}
+          brandId={brandId}
+          setBrandId={setBrandId}
+        />
+      </div>
+
       {/* Menampilkan produk berdasarkan hasil filter. */}
       <ProductGrid products={filteredProducts} />
     </div>
