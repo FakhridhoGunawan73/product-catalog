@@ -12,10 +12,12 @@ function ProductsPage() {
   const [subCategoryId, setSubCategoryId] = useState("");
   const [brandId, setBrandId] = useState("");
 
+  // Mengambil Brand yang termasuk dalam Sub-Category terpilih.
   const filteredBrands = brands.filter(
     (brand) => brand.subCategoryId === subCategoryId,
   );
 
+  // Mengambil ID Brand dari hasil filter.
   const filteredBrandIds = filteredBrands.map((brand) => brand.id);
 
   const filteredProducts = products.filter((product) => {
@@ -41,6 +43,7 @@ function ProductsPage() {
 
   return (
     <div>
+      {/* Mengirimkan nilai state dan fungsi setter dari parent ke child. */}
       <ProductFilter
         categoryId={categoryId}
         setCategoryId={setCategoryId}
@@ -49,6 +52,7 @@ function ProductsPage() {
         brandId={brandId}
         setBrandId={setBrandId}
       />
+      {/* Menampilkan produk berdasarkan hasil filter. */}
       <ProductGrid products={filteredProducts} />
     </div>
   );

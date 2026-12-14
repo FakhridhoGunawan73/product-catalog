@@ -2,6 +2,7 @@ import { categories } from "../data/categories";
 import { subcategories } from "../data/subcategories";
 import { brands } from "../data/brands";
 
+// Menentukan data dan fungsi yang wajib diterima oleh ProductFilter.
 type ProductFilterProps = {
   categoryId: string;
   setCategoryId: (value: string) => void;
@@ -21,10 +22,12 @@ function ProductFilter({
   brandId,
   setBrandId,
 }: ProductFilterProps) {
+  // Mengambil Sub-Category yang memiliki categoryId sesuai pilihan pengguna.
   const filteredSubCategories = subcategories.filter(
     (subcategory) => subcategory.categoryId === categoryId,
   );
 
+  // Mengambil Brand yang memiliki subCategoryId sesuai pilihan pengguna.
   const filteredBrands = brands.filter(
     (brand) => brand.subCategoryId === subCategoryId,
   );
@@ -37,6 +40,7 @@ function ProductFilter({
         name="category"
         value={categoryId}
         onChange={(event) => {
+          // Ketika Category berubah, pilihan Sub-Category dan Brand direset.
           setCategoryId(event.target.value);
           setSubCategoryId("");
           setBrandId("");
