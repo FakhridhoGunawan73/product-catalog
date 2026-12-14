@@ -5,12 +5,27 @@ import ProductGrid from "../components/ProductGrid";
 import ProductFilter from "../components/ProductFilter";
 import { subcategories } from "../data/subcategories";
 import { brands } from "../data/brands";
+import { categories } from "../data/categories";
+import ProductBreadcrumb from "../components/ProductBreadcrumb";
 
 function ProductsPage() {
   const products = useLoaderData() as Product[];
   const [categoryId, setCategoryId] = useState("");
   const [subCategoryId, setSubCategoryId] = useState("");
   const [brandId, setBrandId] = useState("");
+
+  // Mencari nama Category berdasarkan ID yang dipilih.
+  const selectedCategory = categories.find(
+    (category) => category.id === categoryId,
+  );
+
+  // Mencari nama Sub-Category berdasarkan ID yang dipilih.
+  const selectedSubCategory = subcategories.find(
+    (subcategory) => subcategory.id === subCategoryId,
+  );
+
+  // Mencari nama Brand berdasarkan ID yang dipilih.
+  const selectedBrand = brands.find((brand) => brand.id === brandId);
 
   // Mengambil Brand yang termasuk dalam Sub-Category terpilih.
   const filteredBrands = brands.filter(
@@ -43,6 +58,12 @@ function ProductsPage() {
 
   return (
     <div>
+      {/* Menampilkan breadcrumb berdasarkan filter yang dipilih. */}
+      <ProductBreadcrumb
+        categoryName={selectedCategory?.name ?? ""}
+        subCategoryName={selectedSubCategory?.name ?? ""}
+        brandName={selectedBrand?.name ?? ""}
+      />
       {/* Mengirimkan nilai state dan fungsi setter dari parent ke child. */}
       <ProductFilter
         categoryId={categoryId}
