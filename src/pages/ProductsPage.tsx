@@ -64,7 +64,19 @@ function ProductsPage() {
   });
 
   return (
-    <div className="container mx-auto px-4 py-6">
+    // Container utama halaman dengan lebar maksimum.
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* Bagian judul halaman. */}
+      <header className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+          Product Catalog
+        </h1>
+
+        <p className="mt-2 text-sm text-gray-500">
+          Explore our collection and find the products you need.
+        </p>
+      </header>
+
       {/* Menampilkan breadcrumb berdasarkan filter yang dipilih. */}
       <ProductBreadcrumb
         categoryName={selectedCategory?.name ?? ""}
@@ -73,19 +85,19 @@ function ProductsPage() {
       />
 
       {/* Mengatur posisi filter dan tombol reset. */}
-      <div className="flex flex-col gap-4 mt-6">
-        {/* Menampilkan tombol reset di sebelah kanan. */}
+      <div className="mb-8 flex flex-col gap-4">
+        {/* Tombol reset berada di sebelah kanan. */}
         <div className="flex justify-end">
           <button
             type="button"
-            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
             onClick={handleResetFilter}
           >
             Reset Filter
           </button>
         </div>
 
-        {/* Mengirimkan nilai state dan fungsi setter ke ProductFilter. */}
+        {/* Mengirimkan state dan fungsi setter ke ProductFilter. */}
         <ProductFilter
           categoryId={categoryId}
           setCategoryId={setCategoryId}
@@ -98,7 +110,7 @@ function ProductsPage() {
 
       {/* Menampilkan produk berdasarkan hasil filter. */}
       <ProductGrid products={filteredProducts} />
-    </div>
+    </main>
   );
 }
 

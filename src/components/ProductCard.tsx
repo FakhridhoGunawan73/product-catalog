@@ -10,9 +10,11 @@ function ProductCard({ product }: ProductCardProps) {
     currency: "IDR",
   }).format(product.price);
   return (
-    <article className="border rounded-lg p-4 hover:shadow-md transition">
-      <h2 className="text-gray-800 text-lg font-bold">{product.name}</h2>
-      <p className="text-gray-600 font-semibold">{formattedPrice}</p>
+    <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md">
+      <h2 className="text-base font-semibold leading-relaxed text-gray-800">
+        {product.name}
+      </h2>
+      <p className="mt-3 text-lg font-bold text-indigo-600">{formattedPrice}</p>
     </article>
   );
 }
